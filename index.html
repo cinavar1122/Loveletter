@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Click Me</title>
+  <style>
+    :root{
+      --bg1:#140b16;
+      --bg2:#3a1226;
+      --bg3:#ff8fb1;
+      --card: rgba(255,255,255,.08);
+      --text:#fff2f6;
+      --accent:#ff5f8f;
+      --accent2:#ffd1df;
+      --shadow: 0 20px 80px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text)}
+    body{
+      background: radial-gradient(circle at top, #5b1d3b 0%, var(--bg2) 28%, var(--bg1) 100%);
+    }
+    .bg-glow{
+      position:fixed; inset:-20%;
+      background: radial-gradient(circle at 20% 20%, rgba(255,95,143,.25), transparent 30%),
+                  radial-gradient(circle at 80% 30%, rgba(255,209,223,.18), transparent 28%),
+                  radial-gradient(circle at 50% 80%, rgba(255,95,143,.12), transparent 30%);
+      filter: blur(20px);
+      animation: drift 12s ease-in-out infinite alternate;
+      pointer-events:none;
+    }
+    @keyframes drift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,2%,0) scale(1.08)}}
+
+    .hearts, .sparkles{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+    .heart, .sparkle{position:absolute; will-change:transform,opacity}
+
+    .hero, .letter-page{
+      position:relative; z-index:2; min-height:100vh; display:grid; place-items:center; padding:24px;
+    }
+    .hero-content, .letter-card{
+      width:min(860px, 94vw);
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(14px);
+      border-radius:28px;
+      padding:clamp(24px,4vw,48px);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .title{
+      font-size:clamp(2.4rem, 7vw, 5.4rem);
+      line-height:.95;
+      margin:0 0 12px;
+      letter-spacing:-.04em;
+      text-shadow:0 8px 30px rgba(0,0,0,.2);
+      animation: titleIn 1.2s ease both;
+    }
+    @keyframes titleIn{from{opacity:0; transform:translateY(18px) scale(.96)}to{opacity:1; transform:translateY(0) scale(1)}}
+    .subtitle{margin:0 auto 24px; max-width:620px; font-size:1.05rem; opacity:.92; line-height:1.7}
+    button{
+      border:none; cursor:pointer; font:inherit;
+      background:linear-gradient(135deg, var(--accent), #ff2f6d);
+      color:white; padding:15px 26px; border-radius:999px;
+      box-shadow:0 14px 30px rgba(255,95,143,.32);
+      transform:translateY(0) scale(1);
+      transition:.25s ease;
+      font-weight:700; letter-spacing:.02em;
+      animation: buttonPulse 1.8s ease-in-out infinite;
+    }
+    button:hover{transform:translateY(-2px) scale(1.03)}
+    @keyframes buttonPulse{50%{box-shadow:0 18px 40px rgba(255,95,143,.44)}}
+
+    .small{margin-top:18px; opacity:.75; font-size:.95rem}
+    .hidden{display:none}
+
+    .letter-card{ text-align:left; }
+    .badge{
+      display:inline-block; padding:8px 14px; border-radius:999px;
+      background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.16);
+      margin-bottom:18px; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem;
+    }
+    h2{
+      margin:0 0 10px; font-size:clamp(2rem,5vw,3.8rem); line-height:1.02;
+      animation: fadeUp .9s ease both .1s;
+    }
+    .letter{
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size:clamp(1.05rem,2vw,1.25rem);
+      line-height:1.95;
+      white-space:pre-wrap;
+      opacity:.98;
+      animation: fadeUp .9s ease both .25s;
+    }
+    .sig{
+      margin-top:24px; font-family:'Brush Script MT','Segoe Script',cursive;
+      font-size:2.1rem; color:var(--accent2);
+      animation: fadeUp .9s ease both .4s;
+    }
+    .footer-row{
+      margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;
+    }
+    .ghost{
+      background:transparent; border:1px solid rgba(255,255,255,.22);
+      color:var(--text); animation:none;
+    }
+    .heartbeat{
+      display:inline-block; color:#ff9db8; animation: beat 1s infinite;
+    }
+    @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+    @keyframes fadeUp{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:translateY(0)}}
+
+    .floating-note{
+      position:absolute; right:18px; top:18px; opacity:.8; font-size:.9rem;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1);
+      border-radius:999px; padding:8px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="hearts" id="hearts"></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="floating-note">Made with <span class="heartbeat">♥</span></div>
+      <h1 class="title">Hi, my love</h1>
+      <p class="subtitle">There’s a little surprise waiting for you. Tap the button below to open a love letter full of animated hearts, glowing magic, and sweet words.</p>
+      <button id="startBtn">click me</button>
+      <div class="small">A tiny page with a big heart.</div>
+    </div>
+  </section>
+
+  <section class="letter-page hidden" id="letterPage">
+    <div class="letter-card">
+      <div class="badge">For you</div>
+      <h2>My heart chooses you</h2>
+      <div class="letter" id="letterText">Every moment with you feels like a soft song I never want to end.
+
+You make my world brighter, kinder, and more beautiful just by being in it. When I think of love, I think of your laugh, your warmth, and the way my heart feels calmer whenever you’re near.
+
+I hope you always remember this: you are deeply cherished, endlessly adored, and so very loved. No matter how many days pass, my feelings for you only grow stronger.</div>
+      <div class="sig">Forever yours</div>
+      <div class="footer-row">
+        <button id="moreHearts">more hearts</button>
+        <button class="ghost" id="backBtn">back</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const heartsWrap = document.getElementById('hearts');
+    const sparklesWrap = document.getElementById('sparkles');
+    const hero = document.getElementById('hero');
+    const letterPage = document.getElementById('letterPage');
+    const startBtn = document.getElementById('startBtn');
+    const moreHearts = document.getElementById('moreHearts');
+    const backBtn = document.getElementById('backBtn');
+    const heartChars = ['♥','❤','♡','❥'];
+    const sparkleChars = ['✦','✧','✩','✨'];
+
+    function spawn(container, chars, count, cls, sizeMin, sizeMax, durMin, durMax){
+      for(let i=0;i<count;i++){
+        const el = document.createElement('div');
+        el.className = cls;
+        el.textContent = chars[Math.floor(Math.random()*chars.length)];
+        el.style.left = Math.random()*100 + 'vw';
+        el.style.top = Math.random()*100 + 'vh';
+        el.style.fontSize = (sizeMin + Math.random()*(sizeMax-sizeMin)) + 'px';
+        el.style.opacity = (0.2 + Math.random()*0.65).toFixed(2);
+        const dx = (Math.random()*2-1) * 40;
+        const dy = -80 - Math.random()*120;
+        const rot = (Math.random()*2-1) * 40;
+        el.style.animation = `float${cls} ${(durMin + Math.random()*(durMax-durMin)).toFixed(1)}s linear infinite`;
+        el.style.setProperty('--dx', dx + 'px');
+        el.style.setProperty('--dy', dy + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        container.appendChild(el);
+      }
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes floatheart{0%{transform:translate3d(0,10vh,0) scale(.8) rotate(0deg); opacity:0}10%{opacity:.9}100%{transform:translate3d(var(--dx), var(--dy), 0) scale(1.6) rotate(var(--rot)); opacity:0}}
+      @keyframes floatsparkle{0%{transform:translate3d(0,10vh,0) scale(.7); opacity:0}15%{opacity:.9}100%{transform:translate3d(var(--dx), var(--dy), 0) scale(1.35) rotate(var(--rot)); opacity:0}}
+    `;
+    document.head.appendChild(style);
+
+    spawn(heartsWrap, heartChars, 28, 'heart', 18, 34, 8, 15);
+    spawn(sparklesWrap, sparkleChars, 18, 'sparkle', 12, 24, 7, 14);
+
+    startBtn.addEventListener('click', () => {
+      hero.classList.add('hidden');
+      letterPage.classList.remove('hidden');
+      burstHearts(30);
+      burstSparkles(18);
+    });
+
+    backBtn.addEventListener('click', () => {
+      letterPage.classList.add('hidden');
+      hero.classList.remove('hidden');
+    });
+
+    moreHearts.addEventListener('click', () => {
+      burstHearts(24);
+      burstSparkles(10);
+    });
+
+    function burstHearts(n){
+      for(let i=0;i<n;i++){
+        const el = document.createElement('div');
+        el.className = 'heart';
+        el.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+        el.style.left = (20 + Math.random()*60) + 'vw';
+        el.style.top = (40 + Math.random()*35) + 'vh';
+        el.style.fontSize = (18 + Math.random()*26) + 'px';
+        el.style.animation = `burst 1.8s ease-out forwards`;
+        el.style.setProperty('--dx', ((Math.random()*2-1)*160) + 'px');
+        el.style.setProperty('--dy', (-120 - Math.random()*180) + 'px');
+        heartsWrap.appendChild(el);
+        setTimeout(() => el.remove(), 2000);
+      }
+    }
+
+    function burstSparkles(n){
+      for(let i=0;i<n;i++){
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.textContent = sparkleChars[Math.floor(Math.random()*sparkleChars.length)];
+        el.style.left = (20 + Math.random()*60) + 'vw';
+        el.style.top = (40 + Math.random()*35) + 'vh';
+        el.style.fontSize = (12 + Math.random()*18) + 'px';
+        el.style.color = 'rgba(255, 235, 242, .95)';
+        el.style.animation = `burst2 1.6s ease-out forwards`;
+        el.style.setProperty('--dx', ((Math.random()*2-1)*180) + 'px');
+        el.style.setProperty('--dy', (-100 - Math.random()*160) + 'px');
+        sparklesWrap.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+    }
+
+    const burstStyle = document.createElement('style');
+    burstStyle.textContent = `
+      @keyframes burst{0%{transform:translate3d(0,0,0) scale(.8); opacity:0}15%{opacity:1}100%{transform:translate3d(var(--dx), var(--dy), 0) scale(1.8); opacity:0}}
+      @keyframes burst2{0%{transform:translate3d(0,0,0) scale(.7); opacity:0}20%{opacity:1}100%{transform:translate3d(var(--dx), var(--dy), 0) scale(1.4); opacity:0}}
+    `;
+    document.head.appendChild(burstStyle);
+  </script>
+</body>
+</html>
